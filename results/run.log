@@ -1,0 +1,377 @@
+=== Run 1: NO shedding (baseline) ===
+t=  1.0 level=0 P0 sent=20 | bulk sent=315 shed=0 lost=0 qfill=0.01 thr=0.00
+t=  2.0 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  3.0 level=0 P0 sent=20 | bulk sent=135 shed=0 lost=0 qfill=0.02 thr=0.00
+t=  4.0 level=0 P0 sent=18 | bulk sent=765 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  5.0 level=0 P0 sent=22 | bulk sent=450 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  6.0 level=0 P0 sent=20 | bulk sent=180 shed=0 lost=0 qfill=0.02 thr=0.00
+t=  7.0 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.01 thr=0.00
+t=  8.0 level=0 P0 sent=22 | bulk sent=540 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  9.0 level=0 P0 sent=20 | bulk sent=180 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 10.0 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 11.0 level=0 P0 sent=20 | bulk sent=540 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 12.0 level=0 P0 sent=20 | bulk sent=180 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 13.0 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 14.0 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.03 thr=0.00
+t= 15.0 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 16.0 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 17.0 level=0 P0 sent=20 | bulk sent=90 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 18.0 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 19.0 level=0 P0 sent=20 | bulk sent=540 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 20.0 level=0 P0 sent=20 | bulk sent=90 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 21.0 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 22.0 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 23.0 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.03 thr=0.00
+t= 24.0 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 25.0 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 26.0 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 27.0 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 28.0 level=0 P0 sent=20 | bulk sent=540 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 29.0 level=0 P0 sent=20 | bulk sent=90 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 30.0 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 31.0 level=0 P0 sent=20 | bulk sent=1545 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 32.0 level=0 P0 sent=20 | bulk sent=855 shed=0 lost=0 qfill=0.13 thr=0.00
+t= 33.0 level=0 P0 sent=6 | bulk sent=3990 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 34.0 level=0 P0 sent=34 | bulk sent=1680 shed=0 lost=0 qfill=0.03 thr=0.00
+t= 35.0 level=0 P0 sent=20 | bulk sent=1710 shed=0 lost=0 qfill=0.03 thr=0.00
+t= 36.0 level=0 P0 sent=20 | bulk sent=1000 shed=0 lost=0 qfill=0.13 thr=0.00
+t= 37.0 level=0 P0 sent=6 | bulk sent=2960 shed=0 lost=0 qfill=0.07 thr=0.00
+t= 38.0 level=0 P0 sent=28 | bulk sent=2710 shed=0 lost=0 qfill=0.03 thr=0.00
+t= 39.0 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=230 qfill=0.13 thr=1.00
+t= 40.0 level=0 P0 sent=0 | bulk sent=2500 shed=0 lost=0 qfill=0.11 thr=0.00
+t= 41.0 level=0 P0 sent=40 | bulk sent=0 shed=0 lost=940 qfill=0.19 thr=1.00
+t= 42.0 level=0 P0 sent=16 | bulk sent=3000 shed=0 lost=500 qfill=0.09 thr=0.17
+t= 43.0 level=0 P0 sent=24 | bulk sent=0 shed=0 lost=0 qfill=0.23 thr=1.00
+t= 44.0 level=0 P0 sent=2 | bulk sent=0 shed=0 lost=1500 qfill=0.27 thr=1.00
+t= 45.0 level=0 P0 sent=30 | bulk sent=2500 shed=0 lost=0 qfill=0.25 thr=0.20
+t= 46.0 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=1500 qfill=0.29 thr=1.00
+t= 47.0 level=0 P0 sent=2 | bulk sent=0 shed=0 lost=0 qfill=0.41 thr=0.00
+t= 48.0 level=0 P0 sent=24 | bulk sent=2000 shed=0 lost=0 qfill=0.39 thr=0.00
+t= 49.0 level=0 P0 sent=36 | bulk sent=0 shed=0 lost=1000 qfill=0.40 thr=1.00
+t= 50.0 level=0 P0 sent=16 | bulk sent=4000 shed=0 lost=0 qfill=0.23 thr=0.00
+t= 51.0 level=0 P0 sent=24 | bulk sent=1000 shed=0 lost=500 qfill=0.27 thr=0.33
+t= 52.0 level=0 P0 sent=8 | bulk sent=0 shed=0 lost=1500 qfill=0.31 thr=1.00
+t= 53.0 level=0 P0 sent=32 | bulk sent=0 shed=0 lost=1000 qfill=0.38 thr=1.00
+t= 54.0 level=0 P0 sent=20 | bulk sent=2500 shed=0 lost=0 qfill=0.29 thr=0.00
+t= 55.0 level=0 P0 sent=0 | bulk sent=2000 shed=0 lost=0 qfill=0.30 thr=0.00
+t= 56.0 level=0 P0 sent=40 | bulk sent=0 shed=0 lost=1000 qfill=0.37 thr=1.00
+t= 57.0 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=1500 qfill=0.37 thr=1.00
+t= 58.0 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=1000 qfill=0.38 thr=1.00
+t= 59.0 level=0 P0 sent=0 | bulk sent=1000 shed=0 lost=0 qfill=0.40 thr=0.00
+t= 60.0 level=0 P0 sent=40 | bulk sent=2500 shed=0 lost=0 qfill=0.35 thr=0.00
+t= 61.0 level=0 P0 sent=12 | bulk sent=0 shed=0 lost=1500 qfill=0.36 thr=1.00
+t= 62.0 level=0 P0 sent=28 | bulk sent=1000 shed=0 lost=500 qfill=0.34 thr=0.50
+t= 63.0 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.41 thr=0.00
+t= 64.0 level=0 P0 sent=20 | bulk sent=2500 shed=0 lost=0 qfill=0.37 thr=0.00
+t= 65.0 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=1500 qfill=0.36 thr=1.00
+t= 66.0 level=0 P0 sent=17 | bulk sent=2500 shed=0 lost=0 qfill=0.28 thr=0.00
+t= 67.0 level=0 P0 sent=23 | bulk sent=0 shed=0 lost=500 qfill=0.38 thr=1.00
+t= 68.0 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=500 qfill=0.42 thr=1.00
+t= 69.0 level=0 P0 sent=20 | bulk sent=2500 shed=0 lost=0 qfill=0.37 thr=0.00
+t= 70.0 level=0 P0 sent=15 | bulk sent=2000 shed=0 lost=500 qfill=0.31 thr=0.20
+t= 71.0 level=0 P0 sent=25 | bulk sent=0 shed=0 lost=1000 qfill=0.35 thr=1.00
+t= 72.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.43 thr=0.00
+t= 73.1 level=0 P0 sent=6 | bulk sent=1500 shed=0 lost=1000 qfill=0.38 thr=0.40
+t= 74.1 level=0 P0 sent=27 | bulk sent=1500 shed=0 lost=500 qfill=0.35 thr=0.25
+t= 75.1 level=0 P0 sent=23 | bulk sent=2500 shed=0 lost=0 qfill=0.28 thr=0.00
+t= 76.1 level=0 P0 sent=24 | bulk sent=500 shed=0 lost=500 qfill=0.35 thr=0.50
+t= 77.1 level=0 P0 sent=8 | bulk sent=0 shed=0 lost=1500 qfill=0.38 thr=1.00
+t= 78.1 level=0 P0 sent=26 | bulk sent=3000 shed=0 lost=0 qfill=0.27 thr=0.17
+t= 79.1 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=500 qfill=0.38 thr=1.00
+t= 80.1 level=0 P0 sent=2 | bulk sent=0 shed=0 lost=1000 qfill=0.39 thr=1.00
+t= 81.1 level=0 P0 sent=38 | bulk sent=2500 shed=0 lost=0 qfill=0.31 thr=0.33
+t= 82.1 level=0 P0 sent=0 | bulk sent=0 shed=0 lost=4000 qfill=0.19 thr=1.00
+t= 83.1 level=0 P0 sent=2 | bulk sent=0 shed=0 lost=0 qfill=0.33 thr=0.00
+t= 84.1 level=0 P0 sent=44 | bulk sent=1500 shed=0 lost=500 qfill=0.33 thr=0.33
+t= 85.1 level=0 P0 sent=26 | bulk sent=2500 shed=0 lost=0 qfill=0.31 thr=0.00
+t= 86.1 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=1500 qfill=0.33 thr=1.00
+t= 87.1 level=0 P0 sent=22 | bulk sent=0 shed=0 lost=0 qfill=0.41 thr=0.00
+t= 88.1 level=0 P0 sent=4 | bulk sent=2500 shed=0 lost=0 qfill=0.37 thr=0.00
+t= 89.1 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=1500 qfill=0.36 thr=1.00
+t= 90.1 level=0 P0 sent=30 | bulk sent=2500 shed=0 lost=0 qfill=0.29 thr=0.00
+t= 91.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=500 qfill=0.38 thr=1.00
+t= 92.1 level=0 P0 sent=2 | bulk sent=0 shed=0 lost=1000 qfill=0.39 thr=1.00
+t= 93.1 level=0 P0 sent=26 | bulk sent=2000 shed=0 lost=0 qfill=0.37 thr=0.00
+t= 94.1 level=0 P0 sent=26 | bulk sent=2000 shed=0 lost=0 qfill=0.33 thr=0.25
+t= 95.1 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=1000 qfill=0.35 thr=1.00
+t= 96.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.43 thr=0.00
+t= 97.1 level=0 P0 sent=8 | bulk sent=3500 shed=0 lost=0 qfill=0.31 thr=0.00
+t= 98.1 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=1500 qfill=0.35 thr=1.00
+t= 99.1 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=500 qfill=0.39 thr=1.00
+t=100.1 level=0 P0 sent=0 | bulk sent=2000 shed=0 lost=0 qfill=0.39 thr=0.00
+t=101.1 level=0 P0 sent=30 | bulk sent=0 shed=0 lost=1500 qfill=0.37 thr=1.00
+t=102.1 level=0 P0 sent=26 | bulk sent=3000 shed=0 lost=0 qfill=0.26 thr=0.00
+t=103.1 level=0 P0 sent=24 | bulk sent=0 shed=0 lost=500 qfill=0.37 thr=1.00
+t=104.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=500 qfill=0.42 thr=1.00
+t=105.1 level=0 P0 sent=20 | bulk sent=1000 shed=0 lost=1000 qfill=0.37 thr=0.67
+t=106.1 level=0 P0 sent=16 | bulk sent=3000 shed=0 lost=0 qfill=0.26 thr=0.00
+t=107.1 level=0 P0 sent=24 | bulk sent=0 shed=0 lost=500 qfill=0.37 thr=1.00
+t=108.1 level=0 P0 sent=0 | bulk sent=0 shed=0 lost=500 qfill=0.42 thr=0.00
+t=109.1 level=0 P0 sent=40 | bulk sent=1000 shed=0 lost=500 qfill=0.39 thr=0.50
+t=110.1 level=0 P0 sent=14 | bulk sent=4500 shed=0 lost=500 qfill=0.16 thr=0.11
+t=111.1 level=0 P0 sent=26 | bulk sent=0 shed=0 lost=0 qfill=0.30 thr=0.00
+t=112.1 level=0 P0 sent=6 | bulk sent=0 shed=0 lost=1500 qfill=0.34 thr=1.00
+t=113.1 level=0 P0 sent=24 | bulk sent=0 shed=0 lost=1000 qfill=0.39 thr=1.00
+t=114.1 level=0 P0 sent=26 | bulk sent=3000 shed=0 lost=0 qfill=0.28 thr=0.00
+t=115.1 level=0 P0 sent=24 | bulk sent=0 shed=0 lost=500 qfill=0.38 thr=1.00
+t=116.1 level=0 P0 sent=2 | bulk sent=0 shed=0 lost=1000 qfill=0.39 thr=1.00
+t=117.1 level=0 P0 sent=38 | bulk sent=2500 shed=0 lost=0 qfill=0.34 thr=0.00
+t=118.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=1000 qfill=0.38 thr=1.00
+t=119.1 level=0 P0 sent=20 | bulk sent=1500 shed=0 lost=500 qfill=0.32 thr=0.33
+t=120.1 level=0 P0 sent=0 | bulk sent=0 shed=0 lost=500 qfill=0.39 thr=1.00
+t=121.1 level=0 P0 sent=30 | bulk sent=1500 shed=0 lost=1000 qfill=0.25 thr=0.40
+t=122.1 level=0 P0 sent=30 | bulk sent=2000 shed=0 lost=0 qfill=0.15 thr=0.00
+t=123.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=1000 qfill=0.11 thr=1.00
+t=124.1 level=0 P0 sent=1 | bulk sent=0 shed=0 lost=500 qfill=0.11 thr=0.00
+t=125.1 level=0 P0 sent=23 | bulk sent=2280 shed=0 lost=0 qfill=0.02 thr=0.00
+t=126.1 level=0 P0 sent=36 | bulk sent=495 shed=0 lost=45 qfill=0.01 thr=0.92
+t=127.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t=128.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.03 thr=0.00
+t=129.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t=130.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t=131.1 level=0 P0 sent=20 | bulk sent=135 shed=0 lost=0 qfill=0.02 thr=0.00
+t=132.1 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.01 thr=0.00
+t=133.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t=134.1 level=0 P0 sent=20 | bulk sent=135 shed=0 lost=0 qfill=0.02 thr=0.00
+t=135.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=136.1 level=0 P0 sent=22 | bulk sent=495 shed=0 lost=0 qfill=0.00 thr=0.00
+t=137.1 level=0 P0 sent=20 | bulk sent=225 shed=0 lost=0 qfill=0.01 thr=0.00
+t=138.1 level=0 P0 sent=18 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t=139.1 level=0 P0 sent=22 | bulk sent=45 shed=0 lost=0 qfill=0.03 thr=0.00
+t=140.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t=141.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t=142.1 level=0 P0 sent=20 | bulk sent=135 shed=0 lost=0 qfill=0.02 thr=0.00
+t=143.1 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.01 thr=0.00
+t=144.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t=145.1 level=0 P0 sent=20 | bulk sent=135 shed=0 lost=0 qfill=0.02 thr=0.00
+t=146.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=147.1 level=0 P0 sent=20 | bulk sent=495 shed=0 lost=0 qfill=0.00 thr=0.00
+t=148.1 level=0 P0 sent=19 | bulk sent=225 shed=0 lost=0 qfill=0.01 thr=0.00
+t=149.1 level=0 P0 sent=21 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t=150.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.03 thr=0.00
+t=151.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t=152.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t=153.1 level=0 P0 sent=20 | bulk sent=135 shed=0 lost=0 qfill=0.02 thr=0.00
+t=154.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=155.1 level=0 P0 sent=20 | bulk sent=495 shed=0 lost=0 qfill=0.00 thr=0.00
+t=156.1 level=0 P0 sent=20 | bulk sent=225 shed=0 lost=0 qfill=0.01 thr=0.00
+t=157.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=158.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.03 thr=0.00
+t=159.1 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.01 thr=0.00
+t=160.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=161.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.03 thr=0.00
+t=162.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t=163.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t=164.1 level=0 P0 sent=20 | bulk sent=135 shed=0 lost=0 qfill=0.02 thr=0.00
+t=165.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=166.1 level=0 P0 sent=20 | bulk sent=495 shed=0 lost=0 qfill=0.00 thr=0.00
+t=167.1 level=0 P0 sent=20 | bulk sent=225 shed=0 lost=0 qfill=0.01 thr=0.00
+t=168.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=169.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.03 thr=0.00
+t=170.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t=171.1 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.00 thr=0.00
+t=172.1 level=0 P0 sent=20 | bulk sent=90 shed=0 lost=0 qfill=0.02 thr=0.00
+t=173.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t=174.1 level=0 P0 sent=20 | bulk sent=540 shed=0 lost=0 qfill=0.00 thr=0.00
+t=175.1 level=0 P0 sent=20 | bulk sent=180 shed=0 lost=0 qfill=0.01 thr=0.00
+t=176.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t=177.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.03 thr=0.00
+t=178.1 level=0 P0 sent=18 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t=179.1 level=0 P0 sent=22 | bulk sent=630 shed=0 lost=0 qfill=0.00 thr=0.00
+t=180.1 level=0 P0 sent=16 | bulk sent=90 shed=0 lost=0 qfill=0.01 thr=0.00
+run complete: mode=noshed out=../results/noshed.csv
+=== Run 2: WITH controller ===
+t=  1.1 level=0 P0 sent=22 | bulk sent=450 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  2.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  3.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.01 thr=0.00
+t=  4.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  5.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.03 thr=0.00
+t=  6.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t=  7.1 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.00 thr=0.00
+t=  8.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.02 thr=0.00
+t=  9.1 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 10.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 11.1 level=0 P0 sent=20 | bulk sent=0 shed=0 lost=0 qfill=0.03 thr=0.00
+t= 12.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 13.1 level=0 P0 sent=20 | bulk sent=630 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 14.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 15.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 16.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 17.1 level=0 P0 sent=20 | bulk sent=90 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 18.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 19.1 level=0 P0 sent=20 | bulk sent=540 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 20.1 level=0 P0 sent=20 | bulk sent=180 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 21.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 22.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 23.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 24.1 level=0 P0 sent=20 | bulk sent=675 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 25.1 level=0 P0 sent=20 | bulk sent=45 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 26.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 27.1 level=0 P0 sent=20 | bulk sent=585 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 28.1 level=0 P0 sent=20 | bulk sent=90 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 29.1 level=0 P0 sent=20 | bulk sent=720 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 30.1 level=0 P0 sent=20 | bulk sent=705 shed=0 lost=0 qfill=0.00 thr=0.00
+t= 31.1 level=0 P0 sent=6 | bulk sent=729 shed=0 lost=0 qfill=0.08 thr=0.00
+t= 32.1 level=0 P0 sent=34 | bulk sent=1611 shed=0 lost=0 qfill=0.09 thr=0.00
+t= 33.1 level=0 P0 sent=16 | bulk sent=3000 shed=0 lost=0 qfill=0.03 thr=0.00
+t= 34.1 level=0 P0 sent=24 | bulk sent=1000 shed=0 lost=0 qfill=0.10 thr=0.00
+t= 35.1 level=0 P0 sent=20 | bulk sent=1000 shed=0 lost=0 qfill=0.18 thr=0.00
+t= 36.1 level=0 P0 sent=20 | bulk sent=3000 shed=0 lost=0 qfill=0.12 thr=0.00
+t= 37.1 level=0 P0 sent=12 | bulk sent=3500 shed=0 lost=0 qfill=0.04 thr=0.00
+t= 38.1 level=0 P0 sent=26 | bulk sent=2230 shed=0 lost=0 qfill=0.02 thr=0.00
+t= 39.1 level=0 P0 sent=22 | bulk sent=0 shed=0 lost=0 qfill=0.16 thr=0.00
+t= 40.1 level=0 P0 sent=20 | bulk sent=2000 shed=0 lost=0 qfill=0.16 thr=0.00
+t= 41.1 level=0 P0 sent=8 | bulk sent=0 shed=0 lost=1500 qfill=0.20 thr=1.00
+t= 42.1 level=1 P0 sent=32 | bulk sent=2000 shed=0 lost=0 qfill=0.21 thr=0.00
+t= 43.1 level=1 P0 sent=16 | bulk sent=500 shed=1495 lost=500 qfill=0.18 thr=1.00
+t= 44.1 level=1 P0 sent=24 | bulk sent=1000 shed=1504 lost=0 qfill=0.16 thr=0.33
+t= 45.1 level=1 P0 sent=20 | bulk sent=0 shed=1475 lost=500 qfill=0.16 thr=0.00
+t= 46.1 level=1 P0 sent=20 | bulk sent=3000 shed=1525 lost=0 qfill=0.02 thr=0.00
+t= 47.1 level=1 P0 sent=20 | bulk sent=0 shed=1494 lost=677 qfill=0.02 thr=1.00
+t= 48.1 level=1 P0 sent=20 | bulk sent=879 shed=1515 lost=61 qfill=0.00 thr=0.08
+t= 49.1 level=2 P0 sent=20 | bulk sent=314 shed=1891 lost=0 qfill=0.00 thr=0.00
+t= 50.1 level=2 P0 sent=20 | bulk sent=81 shed=1880 lost=0 qfill=0.01 thr=0.00
+t= 51.1 level=2 P0 sent=20 | bulk sent=332 shed=1907 lost=0 qfill=0.00 thr=0.00
+t= 52.1 level=2 P0 sent=20 | bulk sent=0 shed=1901 lost=0 qfill=0.01 thr=0.00
+t= 53.1 level=2 P0 sent=20 | bulk sent=251 shed=1916 lost=0 qfill=0.01 thr=0.00
+t= 54.1 level=2 P0 sent=20 | bulk sent=323 shed=1886 lost=0 qfill=0.00 thr=0.00
+t= 55.1 level=2 P0 sent=20 | bulk sent=214 shed=1909 lost=0 qfill=0.00 thr=0.00
+t= 56.1 level=2 P0 sent=20 | bulk sent=103 shed=1904 lost=0 qfill=0.01 thr=0.00
+t= 57.1 level=2 P0 sent=20 | bulk sent=291 shed=1902 lost=0 qfill=0.00 thr=0.00
+t= 58.1 level=2 P0 sent=20 | bulk sent=18 shed=1899 lost=0 qfill=0.01 thr=0.00
+t= 59.1 level=2 P0 sent=20 | bulk sent=315 shed=1912 lost=0 qfill=0.00 thr=0.00
+t= 60.1 level=2 P0 sent=20 | bulk sent=257 shed=1899 lost=0 qfill=0.00 thr=0.00
+t= 61.1 level=2 P0 sent=20 | bulk sent=42 shed=1893 lost=0 qfill=0.01 thr=0.00
+t= 62.1 level=2 P0 sent=20 | bulk sent=323 shed=1902 lost=0 qfill=0.00 thr=0.00
+t= 63.1 level=2 P0 sent=20 | bulk sent=232 shed=1908 lost=0 qfill=0.00 thr=0.00
+t= 64.1 level=2 P0 sent=7 | bulk sent=213 shed=1887 lost=0 qfill=0.00 thr=0.00
+t= 65.1 level=2 P0 sent=33 | bulk sent=134 shed=1905 lost=0 qfill=0.00 thr=0.00
+t= 66.1 level=2 P0 sent=20 | bulk sent=259 shed=1902 lost=0 qfill=0.00 thr=0.00
+t= 67.1 level=2 P0 sent=20 | bulk sent=44 shed=1893 lost=0 qfill=0.01 thr=0.00
+t= 68.1 level=2 P0 sent=20 | bulk sent=332 shed=1889 lost=0 qfill=0.00 thr=0.00
+t= 69.1 level=2 P0 sent=20 | bulk sent=255 shed=1887 lost=0 qfill=0.00 thr=0.00
+t= 70.1 level=2 P0 sent=20 | bulk sent=87 shed=1898 lost=0 qfill=0.01 thr=0.00
+t= 71.1 level=1 P0 sent=20 | bulk sent=645 shed=1570 lost=0 qfill=0.00 thr=0.00
+t= 72.1 level=1 P0 sent=20 | bulk sent=0 shed=1488 lost=0 qfill=0.04 thr=0.00
+t= 73.1 level=1 P0 sent=20 | bulk sent=808 shed=1499 lost=0 qfill=0.02 thr=0.00
+t= 74.1 level=1 P0 sent=20 | bulk sent=826 shed=1483 lost=0 qfill=0.01 thr=0.00
+t= 75.1 level=1 P0 sent=20 | bulk sent=814 shed=1482 lost=0 qfill=0.00 thr=0.00
+t= 76.1 level=1 P0 sent=20 | bulk sent=65 shed=1492 lost=0 qfill=0.03 thr=0.00
+t= 77.1 level=1 P0 sent=20 | bulk sent=790 shed=1494 lost=0 qfill=0.02 thr=0.00
+t= 78.1 level=1 P0 sent=20 | bulk sent=845 shed=1490 lost=0 qfill=0.00 thr=0.00
+t= 79.1 level=1 P0 sent=20 | bulk sent=697 shed=1527 lost=0 qfill=0.00 thr=0.00
+t= 80.1 level=1 P0 sent=20 | bulk sent=119 shed=1510 lost=0 qfill=0.03 thr=0.00
+t= 81.1 level=1 P0 sent=20 | bulk sent=772 shed=1506 lost=0 qfill=0.02 thr=0.00
+t= 82.1 level=1 P0 sent=20 | bulk sent=836 shed=1496 lost=0 qfill=0.00 thr=0.00
+t= 83.1 level=1 P0 sent=20 | bulk sent=561 shed=1499 lost=0 qfill=0.00 thr=0.00
+t= 84.1 level=1 P0 sent=20 | bulk sent=285 shed=1504 lost=0 qfill=0.02 thr=0.00
+t= 85.1 level=1 P0 sent=20 | bulk sent=833 shed=1501 lost=0 qfill=0.01 thr=0.00
+t= 86.1 level=1 P0 sent=20 | bulk sent=775 shed=1503 lost=0 qfill=0.00 thr=0.00
+t= 87.1 level=1 P0 sent=20 | bulk sent=58 shed=1483 lost=0 qfill=0.03 thr=0.00
+t= 88.1 level=1 P0 sent=20 | bulk sent=861 shed=1483 lost=0 qfill=0.02 thr=0.00
+t= 89.1 level=1 P0 sent=20 | bulk sent=830 shed=1525 lost=0 qfill=0.00 thr=0.00
+t= 90.1 level=1 P0 sent=20 | bulk sent=560 shed=1470 lost=0 qfill=0.00 thr=0.00
+t= 91.1 level=0 P0 sent=20 | bulk sent=313 shed=600 lost=0 qfill=0.08 thr=0.00
+t= 92.1 level=0 P0 sent=20 | bulk sent=2057 shed=0 lost=0 qfill=0.06 thr=0.00
+t= 93.1 level=0 P0 sent=16 | bulk sent=3000 shed=0 lost=0 qfill=0.01 thr=0.00
+t= 94.1 level=0 P0 sent=24 | bulk sent=1250 shed=0 lost=0 qfill=0.05 thr=0.00
+t= 95.1 level=0 P0 sent=20 | bulk sent=500 shed=0 lost=0 qfill=0.16 thr=0.00
+t= 96.1 level=0 P0 sent=20 | bulk sent=3000 shed=0 lost=0 qfill=0.10 thr=0.00
+t= 97.1 level=0 P0 sent=20 | bulk sent=2000 shed=0 lost=0 qfill=0.11 thr=0.00
+t= 98.1 level=0 P0 sent=20 | bulk sent=3000 shed=0 lost=0 qfill=0.05 thr=0.00
+t= 99.1 level=0 P0 sent=20 | bulk sent=1500 shed=0 lost=0 qfill=0.09 thr=0.00
+t=100.1 level=0 P0 sent=2 | bulk sent=1500 shed=0 lost=0 qfill=0.13 thr=0.00
+t=101.1 level=0 P0 sent=38 | bulk sent=2000 shed=0 lost=0 qfill=0.13 thr=0.00
+t=102.1 level=0 P0 sent=20 | bulk sent=3000 shed=0 lost=0 qfill=0.07 thr=0.00
+t=103.1 level=0 P0 sent=18 | bulk sent=0 shed=0 lost=1500 qfill=0.11 thr=1.00
+t=104.1 level=0 P0 sent=22 | bulk sent=500 shed=0 lost=0 qfill=0.22 thr=0.00
+t=105.1 level=1 P0 sent=2 | bulk sent=1500 shed=781 lost=0 qfill=0.21 thr=0.00
+t=106.1 level=1 P0 sent=24 | bulk sent=0 shed=1490 lost=1000 qfill=0.18 thr=1.00
+t=107.1 level=1 P0 sent=34 | bulk sent=2000 shed=1513 lost=0 qfill=0.09 thr=0.00
+t=108.1 level=1 P0 sent=20 | bulk sent=2365 shed=1508 lost=0 qfill=0.00 thr=0.00
+t=109.1 level=1 P0 sent=20 | bulk sent=0 shed=1500 lost=53 qfill=0.01 thr=1.00
+t=110.1 level=1 P0 sent=20 | bulk sent=0 shed=1501 lost=500 qfill=0.04 thr=1.00
+t=111.1 level=2 P0 sent=8 | bulk sent=893 shed=1693 lost=57 qfill=0.01 thr=0.07
+t=112.1 level=2 P0 sent=32 | bulk sent=332 shed=1908 lost=0 qfill=0.00 thr=0.00
+t=113.1 level=2 P0 sent=20 | bulk sent=213 shed=1903 lost=0 qfill=0.00 thr=0.00
+t=114.1 level=2 P0 sent=20 | bulk sent=101 shed=1903 lost=0 qfill=0.01 thr=0.00
+t=115.1 level=2 P0 sent=20 | bulk sent=309 shed=1887 lost=0 qfill=0.00 thr=0.00
+t=116.1 level=2 P0 sent=20 | bulk sent=0 shed=1920 lost=0 qfill=0.01 thr=0.00
+t=117.1 level=2 P0 sent=20 | bulk sent=279 shed=1904 lost=0 qfill=0.01 thr=0.00
+t=118.1 level=2 P0 sent=20 | bulk sent=295 shed=1902 lost=0 qfill=0.00 thr=0.00
+t=119.1 level=2 P0 sent=20 | bulk sent=15 shed=1911 lost=0 qfill=0.01 thr=0.00
+t=120.1 level=2 P0 sent=20 | bulk sent=304 shed=1759 lost=0 qfill=0.00 thr=0.00
+t=121.1 level=2 P0 sent=20 | bulk sent=112 shed=384 lost=0 qfill=0.00 thr=0.00
+t=122.1 level=2 P0 sent=20 | bulk sent=18 shed=376 lost=0 qfill=0.00 thr=0.00
+t=123.1 level=2 P0 sent=20 | bulk sent=115 shed=377 lost=0 qfill=0.00 thr=0.00
+t=124.1 level=2 P0 sent=20 | bulk sent=82 shed=382 lost=0 qfill=0.00 thr=0.00
+t=125.1 level=2 P0 sent=20 | bulk sent=15 shed=417 lost=0 qfill=0.00 thr=0.00
+t=126.1 level=2 P0 sent=20 | bulk sent=110 shed=384 lost=0 qfill=0.00 thr=0.00
+t=127.1 level=2 P0 sent=20 | bulk sent=84 shed=378 lost=0 qfill=0.00 thr=0.00
+t=128.1 level=2 P0 sent=20 | bulk sent=30 shed=379 lost=0 qfill=0.00 thr=0.00
+t=129.1 level=2 P0 sent=20 | bulk sent=98 shed=385 lost=0 qfill=0.00 thr=0.00
+t=130.1 level=2 P0 sent=20 | bulk sent=82 shed=376 lost=0 qfill=0.00 thr=0.00
+t=131.1 level=2 P0 sent=20 | bulk sent=33 shed=382 lost=0 qfill=0.00 thr=0.00
+t=132.1 level=2 P0 sent=20 | bulk sent=96 shed=388 lost=0 qfill=0.00 thr=0.00
+t=133.1 level=2 P0 sent=20 | bulk sent=8 shed=383 lost=0 qfill=0.00 thr=0.00
+t=134.1 level=2 P0 sent=20 | bulk sent=94 shed=381 lost=0 qfill=0.00 thr=0.00
+t=135.1 level=2 P0 sent=20 | bulk sent=106 shed=379 lost=0 qfill=0.00 thr=0.00
+t=136.1 level=2 P0 sent=20 | bulk sent=0 shed=387 lost=0 qfill=0.00 thr=0.00
+t=137.1 level=2 P0 sent=21 | bulk sent=98 shed=390 lost=0 qfill=0.00 thr=0.00
+t=138.1 level=2 P0 sent=0 | bulk sent=94 shed=381 lost=0 qfill=0.00 thr=0.00
+t=139.1 level=2 P0 sent=41 | bulk sent=37 shed=376 lost=0 qfill=0.00 thr=0.00
+t=140.1 level=2 P0 sent=20 | bulk sent=108 shed=381 lost=0 qfill=0.00 thr=0.00
+t=141.1 level=2 P0 sent=20 | bulk sent=5 shed=381 lost=0 qfill=0.00 thr=0.00
+t=142.1 level=2 P0 sent=18 | bulk sent=108 shed=385 lost=0 qfill=0.00 thr=0.00
+t=143.1 level=2 P0 sent=22 | bulk sent=94 shed=376 lost=0 qfill=0.00 thr=0.00
+t=144.1 level=2 P0 sent=20 | bulk sent=16 shed=378 lost=0 qfill=0.00 thr=0.00
+t=145.2 level=2 P0 sent=20 | bulk sent=104 shed=379 lost=0 qfill=0.00 thr=0.00
+t=146.2 level=2 P0 sent=20 | bulk sent=90 shed=383 lost=0 qfill=0.00 thr=0.00
+t=147.2 level=2 P0 sent=20 | bulk sent=20 shed=381 lost=0 qfill=0.00 thr=0.00
+t=148.2 level=2 P0 sent=16 | bulk sent=118 shed=382 lost=0 qfill=0.00 thr=0.00
+t=149.2 level=2 P0 sent=24 | bulk sent=67 shed=381 lost=0 qfill=0.00 thr=0.00
+t=150.2 level=2 P0 sent=20 | bulk sent=31 shed=379 lost=0 qfill=0.00 thr=0.00
+t=151.2 level=2 P0 sent=20 | bulk sent=108 shed=384 lost=0 qfill=0.00 thr=0.00
+t=152.2 level=2 P0 sent=20 | bulk sent=0 shed=377 lost=0 qfill=0.00 thr=0.00
+t=153.2 level=2 P0 sent=20 | bulk sent=109 shed=381 lost=0 qfill=0.00 thr=0.00
+t=154.2 level=2 P0 sent=20 | bulk sent=104 shed=384 lost=0 qfill=0.00 thr=0.00
+t=155.2 level=2 P0 sent=20 | bulk sent=6 shed=378 lost=0 qfill=0.00 thr=0.00
+t=156.2 level=2 P0 sent=20 | bulk sent=102 shed=389 lost=0 qfill=0.00 thr=0.00
+t=157.2 level=2 P0 sent=20 | bulk sent=92 shed=375 lost=0 qfill=0.00 thr=0.00
+t=158.2 level=2 P0 sent=20 | bulk sent=14 shed=381 lost=0 qfill=0.00 thr=0.00
+t=159.2 level=2 P0 sent=20 | bulk sent=115 shed=382 lost=0 qfill=0.00 thr=0.00
+t=160.2 level=2 P0 sent=20 | bulk sent=92 shed=374 lost=0 qfill=0.00 thr=0.00
+t=161.2 level=2 P0 sent=20 | bulk sent=23 shed=382 lost=0 qfill=0.00 thr=0.00
+t=162.2 level=2 P0 sent=20 | bulk sent=112 shed=377 lost=0 qfill=0.00 thr=0.00
+t=163.2 level=2 P0 sent=20 | bulk sent=6 shed=380 lost=0 qfill=0.00 thr=0.00
+t=164.2 level=2 P0 sent=20 | bulk sent=105 shed=381 lost=0 qfill=0.00 thr=0.00
+t=165.2 level=2 P0 sent=20 | bulk sent=92 shed=381 lost=0 qfill=0.00 thr=0.00
+t=166.2 level=2 P0 sent=20 | bulk sent=76 shed=377 lost=0 qfill=0.00 thr=0.00
+t=167.2 level=2 P0 sent=20 | bulk sent=37 shed=375 lost=0 qfill=0.00 thr=0.00
+t=168.2 level=2 P0 sent=20 | bulk sent=107 shed=382 lost=0 qfill=0.00 thr=0.00
+t=169.2 level=2 P0 sent=20 | bulk sent=7 shed=380 lost=0 qfill=0.00 thr=0.00
+t=170.2 level=2 P0 sent=20 | bulk sent=111 shed=384 lost=0 qfill=0.00 thr=0.00
+t=171.2 level=2 P0 sent=20 | bulk sent=93 shed=376 lost=0 qfill=0.00 thr=0.00
+t=172.2 level=2 P0 sent=20 | bulk sent=6 shed=384 lost=0 qfill=0.00 thr=0.00
+t=173.2 level=2 P0 sent=20 | bulk sent=99 shed=382 lost=0 qfill=0.00 thr=0.00
+t=174.2 level=2 P0 sent=20 | bulk sent=112 shed=373 lost=0 qfill=0.00 thr=0.00
+t=175.2 level=2 P0 sent=2 | bulk sent=64 shed=386 lost=0 qfill=0.00 thr=0.00
+t=176.2 level=2 P0 sent=38 | bulk sent=50 shed=377 lost=0 qfill=0.00 thr=0.00
+t=177.2 level=2 P0 sent=20 | bulk sent=91 shed=382 lost=0 qfill=0.00 thr=0.00
+t=178.2 level=2 P0 sent=20 | bulk sent=11 shed=386 lost=0 qfill=0.00 thr=0.00
+t=179.2 level=2 P0 sent=20 | bulk sent=112 shed=376 lost=0 qfill=0.00 thr=0.00
+t=180.2 level=2 P0 sent=16 | bulk sent=7 shed=304 lost=0 qfill=0.00 thr=0.00
+run complete: mode=shed out=../results/shed.csv
+| Run | Priority | Generated | Delivered | Shed (intentional) | Lost (unintentional) | Delivery % |
+|---|---|---:|---:|---:|---:|---:|
+| No shedding | P0 | 3598 | 3600 | 0 | 0 | 100.06 |
+| No shedding | P1 | 13495 | 9780 | 0 | 3690 | 72.47 |
+| No shedding | P2 | 107980 | 79989 | 0 | 27891 | 74.08 |
+| No shedding | P3 | 107980 | 53576 | 0 | 54304 | 49.62 |
+| No shedding | P0 max latency (ms) | | 1938 | | | |
+| With controller | P0 | 3598 | 3600 | 0 | 0 | 100.06 |
+| With controller | P1 | 13495 | 12825 | 0 | 630 | 95.04 |
+| With controller | P2 | 107980 | 48908 | 55367 | 3706 | 45.29 |
+| With controller | P3 | 107980 | 30188 | 75800 | 2012 | 27.96 |
+| With controller | P0 max latency (ms) | | 1035 | | | |
+Done. See ~/obs-pipeline/results/

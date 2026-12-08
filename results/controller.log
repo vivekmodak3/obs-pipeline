@@ -1,0 +1,8 @@
+14:47:26 controller started, level=0
+14:48:07 ESCALATE -> L1 (throttle=1.00 qfill=0.20 flaps=0)
+14:48:13 ESCALATE -> L2 (throttle=1.00 qfill=0.02 flaps=0)
+14:48:34 RECOVER  -> L1 (calm for 20s)
+14:48:54 RECOVER  -> L0 (calm for 20s)
+14:49:09 ESCALATE -> L1 (throttle=1.00 qfill=0.11 flaps=1)
+14:49:15 ESCALATE -> L2 (throttle=1.00 qfill=0.01 flaps=2)
+14:50:26 run finished, level reset to 0
