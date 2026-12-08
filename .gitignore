@@ -6,3 +6,16 @@ tfplan
 __pycache__/
 *.zip
 *.tmp
+
+# Terraform generated files
+*.tfplan
+*.tfstate.backup
+crash.log
+crash.*.log
+build/
+
+# Python generated files
+*.pyc
+
+# Environment files
+.env.*

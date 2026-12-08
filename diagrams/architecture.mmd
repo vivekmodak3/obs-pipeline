@@ -1,28 +1,63 @@
 flowchart LR
-    G[Python gateway and synthetic load generator]
-    subgraph HOST["PoC host"]
-      Q0["Bounded P0 queue"]
-      Q1["Bounded P1 queue"]
-      Q2["Bounded P2 queue"]
-      Q3["Bounded P3 queue"]
-      PS["P0 sender"]
-      BS["Bulk sender<br/>P1 then P2 then P3"]
-      RP["Reporter<br/>CSV + signals.json"]
-      CT["Python controller"]
+    subgraph SOURCES["Telemetry Sources"]
+        APP["Applications and Services"]
+        SDK["OpenTelemetry SDKs / Agents"]
     end
-    SSM[("SSM Parameter Store<br/>/obsp/shed_level")]
-    P0[("Kinesis<br/>obsp-p0-stream")]
-    BULK[("Kinesis<br/>obsp-bulk-stream")]
-    G --> Q0
-    G --> Q1
-    G --> Q2
-    G --> Q3
-    Q0 --> PS --> P0
-    Q1 --> BS
-    Q2 --> BS
-    Q3 --> BS
-    BS --> BULK
-    G --> RP
-    RP -->|"local signals.json"| CT
-    CT -->|"PutParameter"| SSM
-    SSM -->|"GetParameter every 2s"| G
+
+    subgraph COLLECT["Collector and Classification Tier"]
+        OTEL["OpenTelemetry Collectors"]
+        CLASS["Normalize and classify P0 / P1 / P2 / P3"]
+        LIMITS["Memory limits and bounded queues"]
+        POLICY["Adaptive sampling / shedding"]
+    end
+
+    subgraph INGEST["Independent Ingestion Lanes"]
+        P0Q["Reserved P0 buffer"]
+        BULKQ["Bounded bulk buffer"]
+        P0K[("P0 durable stream")]
+        BULKK[("P1 / P2 / P3 stream")]
+    end
+
+    subgraph PROCESS["Downstream Processing"]
+        P0C["Independent P0 consumer"]
+        BC["Bulk consumer"]
+        AGG["Filter / aggregate / downsample"]
+    end
+
+    subgraph DEST["Destinations"]
+        ALERT["Critical alert delivery"]
+        ARCHIVE[("Object storage archive")]
+        METRICS[("Metrics backend / query layer")]
+    end
+
+    subgraph CONTROL["Feedback and Operations"]
+        SIGNALS["Queue age, lag, throttling, storage errors, memory"]
+        CTRL["Policy controller with hysteresis"]
+        DASH["Dashboards and operational alerts"]
+        SCALE["Horizontal scaling"]
+    end
+
+    APP --> SDK --> OTEL --> CLASS --> LIMITS
+    LIMITS --> P0Q
+    LIMITS --> BULKQ
+    POLICY --> LIMITS
+    P0Q --> P0K --> P0C --> ALERT
+    BULKQ --> BULKK --> BC --> AGG
+    AGG --> ARCHIVE
+    AGG --> METRICS
+
+    P0K --> SIGNALS
+    BULKK --> SIGNALS
+    P0C --> SIGNALS
+    BC --> SIGNALS
+    DEST --> SIGNALS
+    LIMITS --> SIGNALS
+    SIGNALS --> CTRL
+    CTRL --> POLICY
+    SIGNALS --> DASH
+    SIGNALS --> SCALE
+
+    classDef implemented fill:#dceeff,stroke:#27649b,color:#123;
+    classDef proposed fill:#fff0d9,stroke:#b87920,color:#321;
+    class P0Q,BULKQ,P0K,BULKK,CTRL implemented;
+    class OTEL,CLASS,LIMITS,POLICY,P0C,BC,AGG,ALERT,ARCHIVE,METRICS,SIGNALS,DASH,SCALE proposed;

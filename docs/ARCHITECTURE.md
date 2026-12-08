@@ -1,54 +1,197 @@
-# Architecture and implementation notes
+# System Architecture — Self-Protecting Observability Pipeline
 
-## Current implemented data path
+## 1. Objective
 
-1. The Python gateway generates records with a UUID event ID, timestamp and a small payload.
-2. Each priority has its own bounded in-memory `queue.Queue`.
-3. The gateway reads `/obsp/shed_level` from SSM every two seconds in controller-enabled mode. If an SSM read fails, it retains the last known level.
-4. The admission ladder intentionally rejects a fraction of lower-priority records at higher shed levels.
-5. A dedicated sender batches P0 records to `obsp-p0-stream`.
-6. A bulk sender forms batches from P1, P2 and P3 queues in strict priority order and writes them to `obsp-bulk-stream`.
-7. The reporter emits per-second deltas to CSV and writes a local `signals.json` file.
-8. The separate controller reads that file, applies escalation/recovery thresholds and writes the selected level to SSM.
+Design a telemetry ingestion and processing system targeting 500,000 metrics per second.
 
-## Controller behavior
+The system must preserve critical P0 alerts during downstream outages, reduce lower-priority traffic during storage saturation, bound memory consumption and recover without causing cascading failures.
 
-The current controller considers the system hot when either:
+The architecture distinguishes the currently implemented PoC from the proposed production design.
 
-- `throttle_ratio > 0.05`, where throttle ratio is failed records divided by attempted records in the reporting interval; or
-- bulk queue fill is greater than `0.40`.
+## 2. Requirements
 
-It considers the system calm when both:
+### Functional requirements
 
-- `throttle_ratio <= 0.01`; and
-- bulk queue fill is less than `0.10`.
+1. Accept telemetry from multiple applications and services.
+2. Classify records into P0, P1, P2 and P3 priorities.
+3. Isolate critical telemetry from bulk traffic.
+4. Adapt sampling and shedding policies to downstream pressure.
+5. Retain critical events during downstream processing outages.
+6. Resume normal processing gradually after recovery.
 
-Escalation is limited by a five-second minimum interval. Recovery requires a sustained calm interval, initially 20 seconds. If the controller recovers and then has to escalate again within 45 seconds, it increases the recovery wait using a flap counter, up to a 160-second calm interval. The controller resets the SSM parameter to level 0 when it exits.
+### Non-functional requirements
 
-## Queue and stream isolation
+- Bounded memory and queue capacity.
+- Horizontal scalability.
+- Backpressure propagation.
+- Failure isolation between priority lanes.
+- Observable queue, retry, drop and latency metrics.
+- Controlled recovery and protection against oscillation.
+- Explicit capacity and retention planning.
 
-P0 has its own local queue, sender thread and Kinesis stream. Bulk priorities have separate local queues but share one Kinesis stream and sender thread. This provides a useful PoC isolation boundary for P0 versus bulk, but P1/P2/P3 are not independently isolated at the AWS stream or consumer layer.
+## 3. Proposed production architecture
 
-The bulk sender prioritizes queue draining order, but this is not a hard end-to-end latency or fairness guarantee. A production design should consider separate streams or partitions/consumers for additional service classes if P1 must have stronger guarantees than P2/P3.
+### 3.1 Telemetry collection
 
-## Current infrastructure
+Applications emit metrics and events through OpenTelemetry SDKs or agents.
 
-Terraform provisions two one-shard Kinesis streams, a private S3 bucket, S3 public-access blocking, an SSM parameter and an SNS topic. An SNS email subscription is optional and depends on `alert_email`.
+An OpenTelemetry Collector tier receives telemetry and performs:
+- Protocol ingestion.
+- Validation and normalization.
+- Resource and attribute enrichment.
+- Priority classification.
+- Batching and bounded buffering.
 
-The current PoC sends records only to Kinesis. It does not currently consume the streams, archive records to S3, publish alarms to SNS, or export metrics to AMP/Grafana.
+Collectors must have explicit memory limits and queue limits. They must not use unbounded in-memory buffers.
 
-## Proposed next-stage production architecture
+### 3.2 Priority classification
 
-The following is a target design, not a claim about what is already deployed:
+Telemetry is classified into four service classes:
 
-- OpenTelemetry SDKs/agents or collectors receive application telemetry.
-- A memory-limited collector tier applies batching, validation and priority classification.
-- P0 is sent to a dedicated durable ingestion lane and independent consumer path.
-- P1/P2/P3 are sent to one or more bulk lanes with bounded buffering and policy-driven sampling/downsampling.
-- CloudWatch/Kinesis metrics feed a controller (for example, Lambda or a service) that changes a centrally stored policy.
-- Consumers use idempotency keys and bounded retries; poison messages go to a dead-letter path.
-- S3 is used for durable archival/replay, with lifecycle policies.
-- AMP/Grafana or an equivalent backend provides query and dashboards.
-- Capacity is validated through staged load tests and shard/consumer scaling calculations.
+| Class | Example | Policy under pressure |
+|---|---|---|
+| P0 | Critical service failure, security or availability alert | Protected from bulk shedding |
+| P1 | Important service health and operational signals | Retain preferentially |
+| P2 | Standard performance and utilization metrics | Sample or downsample |
+| P3 | Debug, verbose and high-cardinality telemetry | Shed aggressively |
 
-This target architecture requires additional implementation and testing before it can be represented as deployed.
+Classification should use trusted application metadata, configured rules and validated attributes. A producer must not be able to arbitrarily label all traffic as P0.
+
+### 3.3 Independent ingestion lanes
+
+P0 uses a dedicated ingestion stream and independent consumer capacity.
+
+P1/P2/P3 use a bulk ingestion lane. The production design may separate these further if P1 requires stronger isolation.
+
+The P0 path must not depend on bulk queue capacity, bulk consumer concurrency or bulk storage processing.
+
+The PoC already demonstrates separate P0 and bulk Kinesis streams. It does not yet implement independent downstream consumers.
+
+### 3.4 Backpressure and bounded buffering
+
+Each collector and processing component uses bounded queues.
+
+When a queue approaches its configured high-water mark:
+1. Emit queue utilization and enqueue-latency signals.
+2. Reduce batch admission or apply backpressure to upstream producers where supported.
+3. Apply priority-aware sampling and shedding.
+4. Reject or drop lower-priority traffic according to explicit policy when capacity is exhausted.
+5. Preserve P0 through its independent reserved path.
+
+Queue limits must be sized using measured record sizes, processing time and acceptable buffering duration.
+
+A queue is a temporary shock absorber, not a substitute for downstream capacity.
+
+### 3.5 Downstream processing and archival
+
+Proposed processing flow:
+
+- P0 stream -> independent P0 consumer -> alerting and durable retention.
+- Bulk stream -> bulk consumer -> filtering, aggregation and downsampling -> object storage or metrics backend.
+
+S3 is a proposed archival destination. The current PoC provisions an S3 bucket but does not write stream records to it.
+
+Consumers should use idempotent processing, bounded retries and replay-safe checkpoints. Failed records must not be silently discarded.
+
+### 3.6 Feedback controller
+
+The controller observes:
+- Queue occupancy and queue age.
+- Kinesis write throttling.
+- Consumer lag.
+- Storage write latency and errors.
+- Memory utilization and collector pressure.
+- P0 delivery latency and error rate.
+
+It calculates a desired shedding level and publishes a policy to collectors.
+
+The controller should use hysteresis, minimum dwell times and gradual recovery to avoid rapid oscillation.
+
+P0 protection must be enforced in the data path itself. It must not rely solely on the controller being healthy.
+
+### 3.7 Horizontal scaling and self-protection
+
+Collectors and consumers should scale based on a combination of:
+- Incoming records/sec and bytes/sec.
+- Queue depth and oldest-message age.
+- Consumer lag.
+- CPU and memory.
+- Downstream throughput and throttling.
+
+Autoscaling must account for startup time and downstream limits. Scaling consumers faster than storage can accept data will not resolve a storage bottleneck.
+
+Memory limits, queue limits, load shedding and process isolation prevent one overloaded component from exhausting resources across the pipeline.
+
+## 4. Backpressure policy
+
+The proposed degradation order is:
+
+1. P3: aggressive sampling or dropping.
+2. P2: downsampling and aggregation.
+3. P1: retain preferentially; reduce only under severe pressure according to policy.
+4. P0: retain through independent reserved capacity and durable buffering.
+
+The current PoC uses a simplified admission ladder:
+
+| Level | P0 kept | P1 kept | P2 kept | P3 kept |
+|---:|---:|---:|---:|---:|
+| 0 | 100% | 100% | 100% | 100% |
+| 1 | 100% | 100% | 50% | 0% |
+| 2 | 100% | 100% | 10% | 0% |
+| 3 | 100% | 100% | 0% | 0% |
+| 4 | 100% | 50% | 0% | 0% |
+
+This is an admission-control demonstration, not a production sampling algorithm.
+
+## 5. Failure isolation
+
+The architecture uses multiple protection boundaries:
+
+- Dedicated P0 queue and ingestion stream.
+- Independent P0 consumer capacity.
+- Bounded queues at each processing stage.
+- Separate bulk processing capacity.
+- Explicit retry limits and dead-letter handling.
+- Storage retention and replay strategy.
+- Resource limits and horizontal scaling.
+
+The P0 path still requires a defined retention and alert-delivery strategy if its own downstream dependency fails. No architecture can promise delivery through an indefinitely unavailable destination without sufficient durable capacity.
+
+## 6. Current PoC implementation
+
+Implemented:
+- Python synthetic telemetry generator and gateway.
+- Bounded queues for each priority.
+- Separate P0 and bulk sender threads.
+- Separate Kinesis streams.
+- SSM shedding-level parameter.
+- Python controller with escalation and recovery.
+- CSV, signal, log and plot artifacts.
+
+Not implemented:
+- OpenTelemetry Collector deployment.
+- Production priority classification.
+- Independent downstream consumers.
+- S3 event archival.
+- Storage-health-driven controller.
+- AMP/Grafana dashboards.
+- EKS/KEDA-based autoscaling.
+- 500k/sec capacity validation.
+
+## 7. Architecture trade-offs
+
+| Decision | Benefit | Trade-off |
+|---|---|---|
+| Dedicated P0 lane | Protects critical traffic from bulk congestion | Reserved capacity can be underutilized |
+| Bounded queues | Prevents unbounded memory growth | Requires explicit overflow policy |
+| Adaptive sampling | Reduces storage and processing pressure | Some low-priority detail is lost |
+| Durable streaming layer | Buffers temporary downstream outages | Adds cost, retention and operational complexity |
+| Independent consumers | Limits failure propagation | More components and deployment complexity |
+| Hysteresis controller | Reduces policy oscillation | Recovery may be slower |
+| Horizontal scaling | Adds processing capacity | Cannot overcome a fixed downstream storage limit |
+
+## 8. Key design principle
+
+The system must degrade gracefully rather than fail catastrophically.
+
+When capacity is insufficient, it should preserve critical signals, deliberately reduce lower-priority volume, maintain bounded memory and recover in a controlled manner.

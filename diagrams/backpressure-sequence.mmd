@@ -1,24 +1,45 @@
 sequenceDiagram
-    participant Load as Load generator
-    participant Gateway as Gateway queues/senders
-    participant Kinesis as Kinesis streams
-    participant Reporter as Reporter/signals.json
-    participant Controller as Controller
-    participant SSM as SSM Parameter Store
+    autonumber
+    participant App as Telemetry Producers
+    participant Collector as Collector / Gateway
+    participant P0 as P0 Lane
+    participant Bulk as Bulk Lane
+    participant Store as Downstream Storage
+    participant Monitor as Monitoring Signals
+    participant Controller as Policy Controller
 
-    Load->>Gateway: Generate priority-tagged records
-    Gateway->>Gateway: Apply current KEEP[level] admission policy
-    Gateway->>Kinesis: PutRecords (P0 dedicated; P1-P3 bulk)
-    Kinesis-->>Gateway: Per-record success/failure response
-    Gateway->>Reporter: Update generated/shed/queue/drop/send/loss counters
-    Reporter->>Reporter: Calculate interval throttle ratio and queue fill
-    Reporter->>Controller: Write local signals.json
-    Controller->>Reporter: Read latest signal
-    alt Hot: throttle > 5% OR queue fill > 40%
-        Controller->>SSM: Increase shed level (max 4)
-    else Calm: throttle <= 1% AND queue fill < 10% for required duration
-        Controller->>SSM: Decrease shed level
-    else
-        Controller->>Controller: Hold current level
+    App->>Collector: Emit telemetry
+    Collector->>Collector: Classify P0 / P1 / P2 / P3
+    Collector->>Collector: Enforce bounded queues and memory limits
+    Collector->>P0: Route critical P0 records
+    Collector->>Bulk: Route P1 / P2 / P3 records
+    P0->>Store: Independent P0 processing and delivery
+    Bulk->>Store: Bulk processing and archival
+
+    Store-->>Monitor: Latency, errors and capacity
+    P0-->>Monitor: P0 lag and delivery latency
+    Bulk-->>Monitor: Consumer lag and retry rate
+    Collector-->>Monitor: Queue occupancy, age and memory
+    Monitor->>Controller: Publish pressure signals
+
+    alt Storage healthy
+        Controller->>Collector: Maintain normal admission policy
+    else Storage saturated or unavailable
+        Controller->>Collector: Increase shedding level
+        Collector->>Collector: Shed P3 first
+        Collector->>Collector: Downsample or aggregate P2
+        Collector->>Collector: Retain P1 preferentially
+        Note over P0,Store: P0 remains on its independent reserved path
     end
-    SSM-->>Gateway: Gateway polls shed level every 2 seconds
+
+    opt Bulk consumer cannot keep up
+        Bulk->>Bulk: Apply bounded retries and backpressure
+        Bulk->>Bulk: Retain backlog in durable stream within retention
+    end
+
+    opt Storage recovers
+        Store-->>Monitor: Healthy latency and write success
+        Monitor->>Controller: Sustained healthy signals
+        Controller->>Collector: Gradually reduce shedding
+        Bulk->>Store: Drain backlog at controlled rate
+    end

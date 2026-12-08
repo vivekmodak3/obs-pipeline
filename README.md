@@ -1,135 +1,156 @@
 # Self-Protecting Observability Pipeline
 
-A practical AWS proof of concept for priority-aware telemetry ingestion and controlled degradation under backpressure.
+## Challenge 3 — 500,000 Metrics/Second Under Backpressure
 
-**Region:** `ap-south-1` (Mumbai)  
-**Repository:** `https://github.com/vivekmodak3/obs-pipeline`
+### 1. Problem statement
 
-## What this repository demonstrates
+Design a self-protecting observability pipeline capable of handling a target ingestion rate of 500,000 metrics per second while remaining resilient to downstream storage failures, traffic spikes and resource saturation.
 
-- Separate critical (`P0`) and bulk (`P1`–`P3`) telemetry lanes.
-- Bounded in-process queues for each priority.
-- A configurable degradation ladder controlled through AWS Systems Manager Parameter Store.
-- A controller that raises the shedding level when Kinesis `PutRecords` failures or bulk queue occupancy indicate congestion, and recovers only after a sustained calm period.
-- AWS Kinesis Data Streams as the ingestion destinations, with separate streams for P0 and bulk traffic.
-- A baseline run compared with a controller-enabled run, with CSV results, a generated summary, controller log and plot.
+The system must:
 
-This is a **functional PoC**, not a production-ready observability platform and not a benchmark proving 500,000 metrics/second. The 500k/sec figure is the design target motivating the challenge. The recorded test is a small-scale functional experiment using the current script's load profile and one-shard streams.
+- Preserve critical P0 alerts when downstream systems are unavailable.
+- Dynamically shed or downsample lower-priority telemetry when storage is saturated.
+- Apply bounded buffering and backpressure to prevent unbounded memory growth.
+- Avoid cascading OOM failures across collectors and processing components.
+- Recover safely when downstream capacity becomes available.
+- Scale horizontally to meet the target ingestion workload.
 
-## Architecture
+This repository contains an AWS-backed functional proof of concept and a proposed production architecture addressing these requirements.
 
-```mermaid
-flowchart LR
-    G[Python load generator / gateway]
-    subgraph Local["PoC process"]
-      Q0["Bounded P0 queue"]
-      QB["Bounded P1 / P2 / P3 queues"]
-      C["Backpressure controller"]
-      S["SSM shed-level parameter"]
-      R["CSV reporter and signals.json"]
-    end
-    K0[("Kinesis P0 stream")]
-    KB[("Kinesis bulk stream")]
-    G --> Q0
-    G --> QB
-    Q0 -->|P0 sender| K0
-    QB -->|bulk sender; P1 then P2 then P3| KB
-    C -->|read congestion signals| R
-    C -->|write level 0-4| S
-    S -->|poll every 2 seconds| G
-    G --> R
-```
+### 2. Solution overview
 
-The controller and gateway run as separate local Python processes. The gateway publishes records to Kinesis using `PutRecords`. The controller reads the gateway's local `results/signals.json` file and writes the current shedding level to Parameter Store. The gateway polls that parameter every two seconds.
+The design separates telemetry into priority classes:
 
-## AWS resources currently provisioned
+| Priority | Purpose | Proposed handling |
+|---|---|---|
+| P0 | Critical alerts and high-severity signals | Dedicated ingestion and processing path; protected from bulk shedding |
+| P1 | High-value operational telemetry | Retain preferentially |
+| P2 | Standard operational metrics | Adaptive sampling/downsampling under pressure |
+| P3 | Low-value or verbose telemetry | First candidate for aggressive sampling or shedding |
 
-Terraform provisions the following resources in `ap-south-1`:
+The central design principle is to protect critical signals while degrading non-critical telemetry in a controlled manner.
 
-- `obsp-p0-stream` — dedicated P0 Kinesis Data Stream, provisioned mode, one shard.
-- `obsp-bulk-stream` — shared P1/P2/P3 Kinesis Data Stream, provisioned mode, one shard.
-- `obsp-demo-<account-id>` — private S3 bucket with public access blocked.
-- `/obsp/shed_level` — SSM String parameter; initial value `0`.
-- `obsp-p0-alerts` — SNS topic. An email subscription is created only if `alert_email` is configured.
+### 3. Architecture
 
-The observed stream summaries showed both streams as `ACTIVE`, provisioned, with one open shard and 24-hour retention. `ConsumerCount: 0` means no enhanced-fan-out consumer was registered at the time of inspection; it does not establish whether standard polling consumers exist. No Kinesis consumer application is included in the current PoC.
+The production design uses:
 
-## Priority and degradation policy
+- OpenTelemetry SDKs and collectors for telemetry ingestion.
+- Priority classification and bounded queues at the collection layer.
+- Independent P0 and bulk ingestion lanes.
+- Kinesis Data Streams as a proposed durable streaming layer.
+- Downstream consumers for processing and archival.
+- S3 or an equivalent object store for durable telemetry archival.
+- A feedback controller driven by queue pressure, throttling and storage health.
+- Adaptive sampling, downsampling and shedding policies.
+- Horizontal scaling and explicit memory limits.
 
-The gateway uses the following admission fractions:
+See:
+- [Architecture](docs/ARCHITECTURE.md)
+- [Architecture diagram](diagrams/architecture.mmd)
+- [Backpressure sequence](diagrams/backpressure-sequence.mmd)
+- [Failure modes](docs/FAILURE_MODES.md)
+- [Capacity model](docs/CAPACITY_MODEL.md)
 
-| Level | P0 kept | P1 kept | P2 kept | P3 kept |
-|---:|---:|---:|---:|---:|
-| 0 | 100% | 100% | 100% | 100% |
-| 1 | 100% | 100% | 50% | 0% |
-| 2 | 100% | 100% | 10% | 0% |
-| 3 | 100% | 100% | 0% | 0% |
-| 4 | 100% | 50% | 0% | 0% |
+### 4. What is implemented in this repository
 
-P0 is routed to a separate stream and is not intentionally shed by this policy. P1, P2 and P3 share the bulk stream; the sender drains them in strict P1, then P2, then P3 order when forming batches.
+The current PoC implements a subset of the target design:
 
-## Recorded experiment
+- Python synthetic telemetry generator and gateway.
+- Separate bounded in-memory queues for P0, P1, P2 and P3.
+- Dedicated P0 and bulk senders.
+- Separate P0 and bulk Kinesis streams.
+- SSM Parameter Store-based shedding level.
+- A Python controller with escalation and recovery behavior.
+- Baseline and controller-enabled experiment artifacts.
 
-The latest recorded run is documented in [`results/summary.md`](results/summary.md), with supporting data in:
+The PoC demonstrates priority-aware admission control and a basic feedback loop under a small synthetic workload.
 
-- `results/noshed.csv`
-- `results/shed.csv`
-- `results/controller.log`
-- `results/run.log`
-- `results/shedding_demo.png`
+### 5. What remains part of the proposed production design
 
-The controller log records escalation from level 0 to levels 1 and 2, recovery to level 0 after calm periods, and a second escalation. In the supplied summary, P0 reported 3,600 delivered records from 3,598 generated records in both runs; this counter mismatch must be treated as an accounting/measurement defect, not as delivery greater than 100% or proof of exactly-once delivery.
+The following are architectural extensions, not currently implemented end-to-end:
 
-The summary also contains small discrepancies between generated, delivered, intentionally shed and lost counts for some priorities. Therefore, interpret the results as directional evidence that the controller changes admission behavior and that the P0 lane is isolated from bulk shedding—not as a fully reconciled loss-accounting benchmark. See [`docs/RESULTS_AND_LIMITATIONS.md`](docs/RESULTS_AND_LIMITATIONS.md).
+- OpenTelemetry Collector deployment and horizontal scaling.
+- Production-grade priority classification and adaptive sampling.
+- Independent downstream consumer and archival pipelines.
+- S3 archival integration and lifecycle policies.
+- Storage-health-aware control signals.
+- CloudWatch-driven or service-based feedback controller.
+- Automated scaling and recovery policies.
+- Production dashboards, alerting and capacity validation.
 
-## Repository map
+See [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+
+### 6. Experiment results and limitations
+
+Existing experiment artifacts are preserved under `results/`.
+
+The recorded experiment demonstrates controller state transitions and priority-aware shedding under the tested workload. It does not demonstrate 500,000 metrics/sec.
+
+The generated/delivered/shed/lost counters also have documented reconciliation gaps. The results must therefore be interpreted as functional PoC evidence, not as a fully reconciled capacity benchmark.
+
+See [Results and limitations](docs/RESULTS_AND_LIMITATIONS.md).
+
+### 7. Capacity considerations
+
+At an illustrative average record size of 1 KB:
+
+- 500,000 records/sec represents approximately 500 MB/sec of raw input.
+- This is approximately 43.2 TB/day before compression, filtering or downsampling.
+
+Actual capacity depends on record size, priority distribution, partition-key distribution, retention, compression, consumer throughput and service quotas.
+
+See [Capacity model](docs/CAPACITY_MODEL.md).
+
+### 8. Repository structure
 
 ```text
 .
 ├── README.md
 ├── docs/
 │   ├── ARCHITECTURE.md
-│   ├── RESULTS_AND_LIMITATIONS.md
+│   ├── CAPACITY_MODEL.md
+│   ├── FAILURE_MODES.md
+│   ├── IMPLEMENTATION_ROADMAP.md
 │   ├── OPERATIONS.md
+│   ├── RESULTS_AND_LIMITATIONS.md
+│   ├── SUBMISSION_CHECKLIST.md
 │   └── adr/
-│       └── 0001-priority-lanes-and-controlled-shedding.md
 ├── diagrams/
 │   ├── architecture.mmd
 │   └── backpressure-sequence.mmd
-├── infra/terraform/
+├── infra/
+│   └── terraform/
 ├── poc/
-└── results/
+├── results/
+└── obs_pipeline_docs_publish.sh
 ```
 
-## Run the existing PoC
+### 9. Reproducing the existing PoC
 
-The existing test has already been run and its outputs are committed under `results/`. The commands below are provided for reproducibility; running them again is not required to understand the current submission.
+The existing experiment has already been executed. Its artifacts are committed under `results/`. Re-running it is not required for reviewing this submission.
 
-```bash
-cd ~/obs-pipeline
-source ~/.obsp_env
-export AWS_REGION=ap-south-1 AWS_DEFAULT_REGION=ap-south-1
-./poc/run_demo.sh
-```
+For reproducibility, see [Operations guide](docs/OPERATIONS.md).
 
-Prerequisites: Python 3, `boto3`, `matplotlib`, AWS credentials with Kinesis write and SSM read/write permissions, and the Terraform resources already applied.
+### 10. Design goals and non-goals
 
-## Important scope boundaries
+**Design goals**
+- Protect P0 telemetry.
+- Bound memory usage.
+- Degrade lower-priority traffic before critical traffic.
+- Make backpressure observable and actionable.
+- Recover gradually after downstream health returns.
+- Scale horizontally and validate capacity empirically.
 
-- The current gateway/controller is a Python PoC, not an OpenTelemetry Collector deployment.
-- The controller reads a local JSON signal file; it is not driven by CloudWatch alarms or a Lambda.
-- S3 and SNS are provisioned but are not currently part of the gateway's event-delivery path.
-- No AMP, Grafana, EKS, KEDA, Lambda consumer, Kinesis consumer, or S3 archival pipeline is implemented in this version.
-- One shard per stream and the current generated load do not validate 500k metrics/sec.
-- Kinesis delivery is not an exactly-once end-to-end guarantee. A production consumer should be idempotent and deduplicate using the event ID.
+**Non-goals of the current PoC**
+- Proving 500,000 metrics/sec.
+- Providing exactly-once end-to-end delivery.
+- Implementing a complete OpenTelemetry production platform.
+- Demonstrating production-grade autoscaling or multi-region disaster recovery.
 
-## Teardown
+### 11. Teardown
 
-When finished with the AWS demo, destroy the Terraform-managed resources from the Terraform directory:
+The AWS resources used by the PoC are managed by Terraform under `infra/terraform`.
 
-```bash
-cd ~/obs-pipeline/infra/terraform
-terraform destroy
-```
+After reviewing and preserving any required AWS data, use the Terraform destroy plan and verify its contents before applying it. The S3 bucket has `force_destroy = true`; destroying the stack can permanently delete its objects.
 
-Review the plan before confirming. The S3 bucket is configured with `force_destroy = true`; destroying the stack can delete objects in that bucket.
+The GitHub repository and committed source files are independent of AWS resource cleanup.
