@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant Load as Load generator
+    participant Gateway as Gateway queues/senders
+    participant Kinesis as Kinesis streams
+    participant Reporter as Reporter/signals.json
+    participant Controller as Controller
+    participant SSM as SSM Parameter Store
+
+    Load->>Gateway: Generate priority-tagged records
+    Gateway->>Gateway: Apply current KEEP[level] admission policy
+    Gateway->>Kinesis: PutRecords (P0 dedicated; P1-P3 bulk)
+    Kinesis-->>Gateway: Per-record success/failure response
+    Gateway->>Reporter: Update generated/shed/queue/drop/send/loss counters
+    Reporter->>Reporter: Calculate interval throttle ratio and queue fill
+    Reporter->>Controller: Write local signals.json
+    Controller->>Reporter: Read latest signal
+    alt Hot: throttle > 5% OR queue fill > 40%
+        Controller->>SSM: Increase shed level (max 4)
+    else Calm: throttle <= 1% AND queue fill < 10% for required duration
+        Controller->>SSM: Decrease shed level
+    else
+        Controller->>Controller: Hold current level
+    end
+    SSM-->>Gateway: Gateway polls shed level every 2 seconds

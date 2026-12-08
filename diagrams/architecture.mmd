@@ -1,0 +1,28 @@
+flowchart LR
+    G[Python gateway and synthetic load generator]
+    subgraph HOST["PoC host"]
+      Q0["Bounded P0 queue"]
+      Q1["Bounded P1 queue"]
+      Q2["Bounded P2 queue"]
+      Q3["Bounded P3 queue"]
+      PS["P0 sender"]
+      BS["Bulk sender<br/>P1 then P2 then P3"]
+      RP["Reporter<br/>CSV + signals.json"]
+      CT["Python controller"]
+    end
+    SSM[("SSM Parameter Store<br/>/obsp/shed_level")]
+    P0[("Kinesis<br/>obsp-p0-stream")]
+    BULK[("Kinesis<br/>obsp-bulk-stream")]
+    G --> Q0
+    G --> Q1
+    G --> Q2
+    G --> Q3
+    Q0 --> PS --> P0
+    Q1 --> BS
+    Q2 --> BS
+    Q3 --> BS
+    BS --> BULK
+    G --> RP
+    RP -->|"local signals.json"| CT
+    CT -->|"PutParameter"| SSM
+    SSM -->|"GetParameter every 2s"| G
