@@ -1,0 +1,13 @@
+flowchart TD
+    S["Read signals<br/>every 1 s"] --> F{"Signal missing<br/>or older than 10 s?"}
+    F -->|"yes"| H1["Hold current level<br/>fail safe"]
+    F -->|"no"| HOT{"Hot?<br/>throttle above 5%<br/>or queue fill above 40%"}
+    HOT -->|"yes"| UP["Escalate one level<br/>at most every 5 s"]
+    HOT -->|"no"| CALM{"Calm for<br/>20 s x 2^flaps?"}
+    CALM -->|"no"| H2["Hold"]
+    CALM -->|"yes"| FF{"PROPOSED FIX<br/>offered load x next-level admit fraction<br/>below 80% of lane capacity?"}
+    FF -->|"yes"| DOWN["Step down one level"]
+    FF -->|"no"| H3["Hold<br/>spike is still running"]
+
+    classDef proposed fill:#ffffff,stroke:#b87920,color:#321,stroke-dasharray: 5 3;
+    class FF,H3 proposed;

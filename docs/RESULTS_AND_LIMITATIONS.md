@@ -33,8 +33,8 @@ These are observed maximum values in the generated summary, not percentile laten
 - P0 uses a separate sender and Kinesis stream.
 - Bulk traffic uses a shared stream.
 - The controller changes the shedding level based on observed signals.
-- The logs show escalation and subsequent recovery.
-- The controller-enabled run reports lower P0 maximum latency.
+- The logs show escalation and recovery, including a premature step-down to L0 while the spike was still running (see [Results analysis](RESULTS_ANALYSIS.md)).
+- P0 had zero reported loss in both runs. Its maximum latency was roughly 1 to 2 s during the spike in both runs, against roughly 15 to 45 ms at baseline. The gap between the two runs (1,938 ms versus 1,035 ms) comes from single runs and should not be read as an effect of the controller.
 - Lower-priority admission is reduced at higher shedding levels.
 
 ## 4. Accounting limitations
@@ -87,3 +87,5 @@ It is not a production capacity benchmark and does not prove the 500k/sec requir
 ## 8. Next validation work
 
 A production validation campaign must measure throughput, bytes/sec, P0 latency, queue growth, memory, consumer lag, storage errors, loss, retry behavior and recovery under controlled failure injection.
+
+See also: [Results analysis](RESULTS_ANALYSIS.md) for the controller findings.

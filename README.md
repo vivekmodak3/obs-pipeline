@@ -1,5 +1,7 @@
 # Self-Protecting Observability Pipeline
 
+> **At a glance.** An AWS proof of concept (two Kinesis lanes, bounded gateway queues, a hysteresis controller) plus a proposed production design for 500,000 records/s. In a single 180 s test with a 5x spike, P0 lost nothing in either run. Unintentional loss across P1 to P3 fell from 85,885 to 6,348 records, at the cost of deliberately shedding 131,167 low-priority records. The data also exposed a controller flaw (premature recovery), documented in [Results analysis](docs/RESULTS_ANALYSIS.md). This does **not** demonstrate 500,000 records/s.
+
 ## Challenge 3 — 500,000 Metrics/Second Under Backpressure
 
 ### 1. Problem statement
@@ -44,7 +46,45 @@ The production design uses:
 - Adaptive sampling, downsampling and shedding policies.
 - Horizontal scaling and explicit memory limits.
 
+Blue means built and tested in the PoC. Dashed orange means proposed.
+
+```mermaid
+flowchart LR
+    APP["Apps and agents<br/>OTel SDK"] --> GW
+
+    subgraph BUILT["BUILT AND TESTED in the PoC"]
+        GW["Gateway<br/>classify P0 to P3<br/>bounded queue per priority<br/>apply shed level"]
+        P0S[("P0 stream<br/>own shard")]
+        BKS[("Bulk stream<br/>P1, P2, P3")]
+        CTRL["Controller<br/>hysteresis"]
+        SSM["Shed level<br/>SSM parameter"]
+    end
+
+    subgraph PROPOSED["PROPOSED for production, not built"]
+        P0C["P0 consumer<br/>alert evaluator"]
+        PAGE["Paging"]
+        BC["Bulk consumers<br/>aggregate, cap cardinality"]
+        STORE[("Metrics, logs,<br/>S3 archive")]
+    end
+
+    GW -->|"P0 always admitted"| P0S
+    GW -->|"P1 to P3 admitted<br/>according to level"| BKS
+    GW -. "throttle ratio,<br/>queue fill" .-> CTRL
+    CTRL --> SSM
+    SSM -->|"gateway polls<br/>every 2 s"| GW
+
+    P0S --> P0C --> PAGE
+    BKS --> BC --> STORE
+    STORE -. "saturation signals" .-> CTRL
+
+    classDef built fill:#dceeff,stroke:#27649b,color:#123;
+    classDef proposed fill:#ffffff,stroke:#b87920,color:#321,stroke-dasharray: 5 3;
+    class GW,P0S,BKS,CTRL,SSM built;
+    class P0C,PAGE,BC,STORE proposed;
+```
+
 See:
+- [All diagrams, rendered](docs/DIAGRAMS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Architecture diagram](diagrams/architecture.mmd)
 - [Backpressure sequence](diagrams/backpressure-sequence.mmd)
@@ -88,7 +128,22 @@ The recorded experiment demonstrates controller state transitions and priority-a
 
 The generated/delivered/shed/lost counters also have documented reconciliation gaps. The results must therefore be interpreted as functional PoC evidence, not as a fully reconciled capacity benchmark.
 
-See [Results and limitations](docs/RESULTS_AND_LIMITATIONS.md).
+**Single run per mode (180 s: 30 s baseline, 90 s at 5x P2/P3 load, 60 s baseline):**
+
+| Metric | No shedding | With controller |
+|---|---:|---:|
+| P0 lost | 0 | 0 |
+| P1 delivered | 72.5% | 95.0% |
+| Unintentional loss, P1 to P3 | 85,885 | 6,348 |
+| Intentional shed, P2 and P3 | 0 | 131,167 |
+| Total bulk records delivered | 143,345 | 91,921 |
+
+What this shows and what it does not:
+- The controller turned random loss into chosen loss and protected P1. It did not increase throughput; total delivery fell by about 36%.
+- **Flaw found in the data:** the controller stepped down to L0 while the spike was still running, saturation returned, and it then stayed at L2 through the baseline period. Cause: its signals measure admitted load, not offered load. Proposed fix is in [Controller loop](docs/DIAGRAMS.md).
+- P0 latency rose to about 1 s during bulk throttling in both runs, so the lanes are not fully isolated in this single-process PoC.
+
+See [Results analysis](docs/RESULTS_ANALYSIS.md) and [Results and limitations](docs/RESULTS_AND_LIMITATIONS.md).
 
 ### 7. Capacity considerations
 
@@ -109,20 +164,22 @@ See [Capacity model](docs/CAPACITY_MODEL.md).
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── CAPACITY_MODEL.md
+│   ├── DIAGRAMS.md
 │   ├── FAILURE_MODES.md
 │   ├── IMPLEMENTATION_ROADMAP.md
 │   ├── OPERATIONS.md
 │   ├── RESULTS_AND_LIMITATIONS.md
+│   ├── RESULTS_ANALYSIS.md
 │   ├── SUBMISSION_CHECKLIST.md
 │   └── adr/
 ├── diagrams/
 │   ├── architecture.mmd
-│   └── backpressure-sequence.mmd
+│   ├── backpressure-sequence.mmd
+│   └── controller-loop.mmd
 ├── infra/
 │   └── terraform/
 ├── poc/
-├── results/
-└── obs_pipeline_docs_publish.sh
+└── results/
 ```
 
 ### 9. Reproducing the existing PoC
@@ -148,6 +205,8 @@ For reproducibility, see [Operations guide](docs/OPERATIONS.md).
 - Demonstrating production-grade autoscaling or multi-region disaster recovery.
 
 ### 11. Teardown
+
+**Status:** the AWS resources were destroyed after the experiment and nothing is running. Terraform recreates them in a few minutes.
 
 The AWS resources used by the PoC are managed by Terraform under `infra/terraform`.
 

@@ -1,63 +1,32 @@
 flowchart LR
-    subgraph SOURCES["Telemetry Sources"]
-        APP["Applications and Services"]
-        SDK["OpenTelemetry SDKs / Agents"]
+    APP["Apps and agents<br/>OTel SDK"] --> GW
+
+    subgraph BUILT["BUILT AND TESTED in the PoC"]
+        GW["Gateway<br/>classify P0 to P3<br/>bounded queue per priority<br/>apply shed level"]
+        P0S[("P0 stream<br/>own shard")]
+        BKS[("Bulk stream<br/>P1, P2, P3")]
+        CTRL["Controller<br/>hysteresis"]
+        SSM["Shed level<br/>SSM parameter"]
     end
 
-    subgraph COLLECT["Collector and Classification Tier"]
-        OTEL["OpenTelemetry Collectors"]
-        CLASS["Normalize and classify P0 / P1 / P2 / P3"]
-        LIMITS["Memory limits and bounded queues"]
-        POLICY["Adaptive sampling / shedding"]
+    subgraph PROPOSED["PROPOSED for production, not built"]
+        P0C["P0 consumer<br/>alert evaluator"]
+        PAGE["Paging"]
+        BC["Bulk consumers<br/>aggregate, cap cardinality"]
+        STORE[("Metrics, logs,<br/>S3 archive")]
     end
 
-    subgraph INGEST["Independent Ingestion Lanes"]
-        P0Q["Reserved P0 buffer"]
-        BULKQ["Bounded bulk buffer"]
-        P0K[("P0 durable stream")]
-        BULKK[("P1 / P2 / P3 stream")]
-    end
+    GW -->|"P0 always admitted"| P0S
+    GW -->|"P1 to P3 admitted<br/>according to level"| BKS
+    GW -. "throttle ratio,<br/>queue fill" .-> CTRL
+    CTRL --> SSM
+    SSM -->|"gateway polls<br/>every 2 s"| GW
 
-    subgraph PROCESS["Downstream Processing"]
-        P0C["Independent P0 consumer"]
-        BC["Bulk consumer"]
-        AGG["Filter / aggregate / downsample"]
-    end
+    P0S --> P0C --> PAGE
+    BKS --> BC --> STORE
+    STORE -. "saturation signals" .-> CTRL
 
-    subgraph DEST["Destinations"]
-        ALERT["Critical alert delivery"]
-        ARCHIVE[("Object storage archive")]
-        METRICS[("Metrics backend / query layer")]
-    end
-
-    subgraph CONTROL["Feedback and Operations"]
-        SIGNALS["Queue age, lag, throttling, storage errors, memory"]
-        CTRL["Policy controller with hysteresis"]
-        DASH["Dashboards and operational alerts"]
-        SCALE["Horizontal scaling"]
-    end
-
-    APP --> SDK --> OTEL --> CLASS --> LIMITS
-    LIMITS --> P0Q
-    LIMITS --> BULKQ
-    POLICY --> LIMITS
-    P0Q --> P0K --> P0C --> ALERT
-    BULKQ --> BULKK --> BC --> AGG
-    AGG --> ARCHIVE
-    AGG --> METRICS
-
-    P0K --> SIGNALS
-    BULKK --> SIGNALS
-    P0C --> SIGNALS
-    BC --> SIGNALS
-    DEST --> SIGNALS
-    LIMITS --> SIGNALS
-    SIGNALS --> CTRL
-    CTRL --> POLICY
-    SIGNALS --> DASH
-    SIGNALS --> SCALE
-
-    classDef implemented fill:#dceeff,stroke:#27649b,color:#123;
-    classDef proposed fill:#fff0d9,stroke:#b87920,color:#321;
-    class P0Q,BULKQ,P0K,BULKK,CTRL implemented;
-    class OTEL,CLASS,LIMITS,POLICY,P0C,BC,AGG,ALERT,ARCHIVE,METRICS,SIGNALS,DASH,SCALE proposed;
+    classDef built fill:#dceeff,stroke:#27649b,color:#123;
+    classDef proposed fill:#ffffff,stroke:#b87920,color:#321,stroke-dasharray: 5 3;
+    class GW,P0S,BKS,CTRL,SSM built;
+    class P0C,PAGE,BC,STORE proposed;

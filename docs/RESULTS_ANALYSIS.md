@@ -1,7 +1,7 @@
 # Results analysis
 
 Source data: `results/summary.md`, `results/controller.log`, `results/noshed.csv`, `results/shed.csv`.
-Each mode was run **once** for 180 s (30 s baseline, 90 s at 5x P2/P3 load, 60 s baseline). These are single runs, not statistics.
+Each mode was run **once** for 180 s (30 s baseline, 90 s at 5x P2/P3 load, 60 s baseline). These are single runs, not statistics. Loss figures use the `Reported loss` column of `summary.md`, which has small reconciliation gaps (see section 4 of `RESULTS_AND_LIMITATIONS.md`).
 
 ## Headline numbers
 
@@ -45,7 +45,7 @@ Throttle ratio and queue fill describe the load that was **admitted**, not the l
 
 ## Finding 2: detection delay
 
-About 11 s passed between the start of the spike and the first escalation. Contributing factors are the 1 s reporting interval, the controller's 1 s poll, the 2 s gateway poll of the level, and the thresholds. Records lost in that window are unavoidable at this design point and show up as P1 loss of 630 records and P2/P3 loss of 3,706/2,012. Faster detection would need a shorter reporting interval, or the gateway reacting to local queue fill without waiting for the controller.
+About 11 s passed between the start of the spike and the first escalation. Part of that time is simply how long the bulk lane took to saturate (`shed.csv` shows no throttling at t=31 s and full throttling by t=41 s). The rest is detection latency: a 1 s reporting interval, a 1 s controller poll and a 2 s gateway poll of the level. Most of the 630 P1, 3,706 P2 and 2,012 P3 records lost in the controller run were probably lost in this window, but the data does not separate them. Faster detection would need a shorter reporting interval, or the gateway reacting to local queue fill without waiting for the controller.
 
 ## Finding 3: P0 latency under bulk saturation
 

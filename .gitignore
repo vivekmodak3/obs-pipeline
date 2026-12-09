@@ -20,3 +20,4 @@ build/
 # Environment files
 .env.*
 results/signals.json
+results/signals.json
