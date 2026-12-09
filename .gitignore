@@ -19,3 +19,4 @@ build/
 
 # Environment files
 .env.*
+results/signals.json
